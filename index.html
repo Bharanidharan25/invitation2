@@ -3,50 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href='./index.css'>
+    <link rel="stylesheet" href='./index.css?v=1'>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Indie+Flower&family=Shadows+Into+Light&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Orbitron&family=Redressed&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <title>Invitation</title>
     
 </head>
 <body>
+    <div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+
     <main>
-        <p style="color: #D21518;">Click card to open</p>
+        <p class="open-label" style="color: #D21518;">Click card to open</p>
 
         <div class="card__container js-card-opener">
             <div class="card">
                 <div class="card__panel card__panel--front">
-                <p style="font-family: 'Satisfy', cursive;">Ramya's Invitation</p>
+                <p style="font-family: 'Satisfy', cursive; font-size: 25px;">
+                    Swathi <br>
+                    &#9825;<br>
+                    Ramprasath <br><br>
+                    Engagement <br>
+                    Invitation
+                </p>
                 </div>
                 <div class="card__panel card__panel--inside-left">
+                   
                 </div>
                 <div class="card__panel card__panel--inside-right">
                     <div class="work-area">
-                        
                         <p class="support-text">TOGETHER WITH THEIR FAMILIES</p>
-                        <span class='couple-name'>K. Parthiban
-                            <br/>
-                            &
-                            <br/>
-                            D. Ramya
-                        </span>
+                        <div class="couple-image-container">
+                            <img src="./couple.png" alt="Couple" class="couple-image">
+                        </div>
+                        <div class='couple-name'>Ramprasath & Swathi</div>
 
                         <p>
                             <div style="width: 80%;margin: auto;">
-                                <span class="support-text">REQUEST THE PLEASURE OF YOUR COMPANY AT CELEBRATION OF THEIR WEDDING</span><br><br>
+                                <span class="support-text">cordially invite you to share in the joy of their engagement ceremony </span><br><br>
                             </div>
                             <div class="main-text">
-                                Reception <br>
-                                <b>Jan &#9825; 31 &#9825; @ 6:00 PM</b><br>
-        
-                                <br>Marriage<br>
-                                <b>Feb &#9825; 1 &#9825; @ 6:00 - 7:30 AM</b><br>
+                                Engagement Ceremony <br>
+                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Engagement+Ceremony+-+Ramprasath+%26+Swathi&dates=20260831T090000/20260831T103000&ctz=Asia/Kolkata&details=Cordially+invite+you+to+share+in+the+joy+of+our+engagement+ceremony.&location=Sri+Srivignananidhi+Sabha+Mandir,+No.41+A,+South+Chitra+Street,+Srirangam,+Trichy+-+620006" target="_blank" style="color: inherit; text-decoration: none;" title="Add to Google Calendar">
+                                    <i class="fa fa-calendar icon-size"></i>
+                                    <b>AUGUST &#9825; 31 &#9825; @ 9:00 AM</b><br>
+                                </a>
         
                                 <br>At<br>
-                                <b>Kurinji Mahal, kallakurichi</b><br/>
-                                <em>Near AKT school</em>
+                                <i class="fa fa-map-marker icon-size"></i> <a class="main-text" href="https://maps.app.goo.gl/ShFMQvAf22dTDZtG6" target="_blank"><b>Sri Srivignananidhi Sabha Mandir</b><br/>
+                                <em>No.41 A, South Chitra Street, Srirangam, Trichy – 620006</em>
+                                </a>
                             </div>
                         </p><br/>
                     </div>
@@ -54,29 +62,92 @@
             </div>
         </div>
         <p id="demo" class="timer"></p>
+        <audio id="card-audio" preload="auto" loop>
+            <source src="./sound.mp3" type="audio/mpeg">
+        </audio>
     </main>
     <script>
         const openBtn = document.querySelector(".js-card-opener");
+        const cardAudio = document.getElementById("card-audio");
+        const heartsLayer = document.getElementById("hearts-layer");
+        heartsLayer.style.display = 'none';
+        heartsLayer.setAttribute('aria-hidden', 'true');
+
+        function createHeart() {
+            const heart = document.createElement("span");
+            
+            heart.className = "heart-float";
+            heart.textContent = "♡";
+
+            const left = Math.random() * 100;
+            const size = 0.9 + Math.random() * 1.4;
+            const duration = 8 + Math.random() * 6;
+            const delay = Math.random() * 1.2;
+            const opacity = 0.12 + Math.random() * 0.25;
+
+            heart.style.left = `${left}%`;
+            heart.style.fontSize = `${size}rem`;
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.animationDelay = `${delay}s`;
+            heart.style.setProperty("--start-opacity", `${opacity}`);
+            heart.style.setProperty("--mid-opacity", `${Math.min(0.55, opacity + 0.2)}`);
+
+            heartsLayer.appendChild(heart);
+            heart.addEventListener("animationend", () => heart.remove());
+        }
+
+        let heartsIntervalId = null;
+
+        function startHearts() {
+            for (let i = 0; i < 12; i += 1) {
+                setTimeout(createHeart, i * 180);
+            }
+            if (heartsIntervalId === null) {
+                heartsIntervalId = setInterval(createHeart, 320);
+            }
+            heartsLayer.style.display = 'block';
+            heartsLayer.setAttribute('aria-hidden', 'false');
+        }
+
+        function stopHearts() {
+            if (heartsIntervalId !== null) {
+                clearInterval(heartsIntervalId);
+                heartsIntervalId = null;
+            }
+            heartsLayer.innerHTML = '';
+            heartsLayer.style.display = 'none';
+            heartsLayer.setAttribute('aria-hidden', 'true');
+        }
+
         openBtn.onclick = function () {
-        document.body.classList.toggle("open");
+            const isOpen = document.body.classList.toggle("open");
+            if (isOpen) {
+                cardAudio.currentTime = 0;
+                cardAudio.play().catch(() => {});
+                startHearts();
+            } else {
+                cardAudio.pause();
+                stopHearts();
+            }
         };
 
-        var countDownDate = new Date(2021,0,31,18,0,0,0).getTime();
-                        var x = setInterval(function() {
-                        var now = new Date().getTime();
-                        var distance = countDownDate - now;
-                        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-                        document.getElementById("demo").innerHTML = days + " Days : " + hours + " Hrs : "
-                          + minutes + " Min : " + seconds +" Sec ";
-                        if (distance < 0) {
-                            clearInterval(x);
-                            document.getElementById("demo").innerHTML = "EXPIRED";
-                          }
-                        }, 1000);
-                        </script>
+        const countDownDate = new Date(2026, 7, 31, 9, 0, 0, 0).getTime();
+        const x = setInterval(function () {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("demo").innerHTML ="<span class=\"hide-on-desktop\"><br>Time to Event <br><br></span>" +
+                days + " Days : " + hours + " Hrs : " + minutes + " Min : " + seconds + " Sec";
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("demo").innerHTML = "31 AUGUST 2026 | 9:00 AM";
+            }
+        }, 1000);
     </script>
 </body>
 </html>
